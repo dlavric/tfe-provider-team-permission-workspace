@@ -1,12 +1,12 @@
-terraform { 
-  cloud { 
-    hostname = "podman1.daniela.sbx.hashidemos.io" 
-    organization = "daniela-org" 
+terraform {
+  cloud {
+    hostname     = "podman1.daniela.sbx.hashidemos.io"
+    organization = "daniela-org"
 
-    workspaces { 
-      name = "team-read-workspace" 
-    } 
-  } 
+    workspaces {
+      name = "team-read-workspace"
+    }
+  }
 }
 
 terraform {
@@ -19,16 +19,17 @@ terraform {
 }
 
 provider "tfe" {
-  token = var.token
+  token    = var.token
+  hostname = var.hostname
 }
 
 resource "tfe_team" "test" {
-  name         = "team-read"
+  name         = "team-read-2"
   organization = "daniela-org"
 }
 
 resource "tfe_workspace" "test" {
-  name         = "team-read-workspace"
+  name         = "team-read-workspace-2"
   organization = tfe_team.test.organization
 }
 
