@@ -1,6 +1,6 @@
 terraform {
   cloud {
-    hostname     = "podman1.daniela.sbx.hashidemos.io"
+    hostname     = var.hostname
     organization = "daniela-org"
 
     workspaces {
